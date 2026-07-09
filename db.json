@@ -13,7 +13,7 @@
       "name": "Vanilla Bean Medium Roast",
       "description": "Medium Roast with a smooth vanilla finish and nutty undertones.",
       "origin": "Colombia",
-      "price": 10.00,
+      "price": 10,
       "category": "flavored",
       "stock": 42
     },
@@ -22,7 +22,7 @@
       "name": "House Blend Dark Roast",
       "description": "Dark Roast with a rich, bold body, featuring cocoa and smoky flavors.",
       "origin": "Vietnam",
-      "price": 12.00,
+      "price": 12,
       "category": "blend",
       "stock": 28
     },
@@ -31,7 +31,7 @@
       "name": "Ethiopian Yirgacheffe",
       "description": "Light Roast with bright floral notes, citrus acidity, and a clean tea-like finish.",
       "origin": "Ethiopia",
-      "price": 14.50,
+      "price": 15.99,
       "category": "single-origin",
       "stock": 15
     },
@@ -40,9 +40,10 @@
       "name": "Sumatra Mandheling",
       "description": "Full-bodied dark roast with earthy, herbal, and complex spicy flavor profiles.",
       "origin": "Indonesia",
-      "price": 13.00,
+      "price": 13,
       "category": "single-origin",
       "stock": 20
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
