@@ -30,6 +30,7 @@ export default function AddProduct() {
 
   const [formErrors, setFormErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   // Focus on mount
   useEffect(() => {
@@ -90,8 +91,10 @@ export default function AddProduct() {
         price: Number(formData.price),
         stock: Number(formData.stock),
       });
-      alert('Product created successfully!');
-      navigate('/');
+      setSuccess(true);
+      setTimeout(() => {
+        navigate('/');
+      }, 1500);
     } catch (err) {
       alert('Failed to add product: ' + err.message);
     } finally {
@@ -101,6 +104,21 @@ export default function AddProduct() {
 
   return (
     <div style={{ maxWidth: '680px', margin: '0 auto' }}>
+      {success && (
+        <div style={{
+          padding: '1rem 1.5rem',
+          backgroundColor: 'rgba(16, 185, 129, 0.12)',
+          color: '#34d399',
+          border: '1px solid rgba(16, 185, 129, 0.3)',
+          borderRadius: 'var(--radius-sm)',
+          marginBottom: '1.5rem',
+          fontWeight: 600,
+          textAlign: 'center',
+          animation: 'fadeIn 0.25s ease-out'
+        }}>
+          ☕ Product created successfully! Redirecting to catalog...
+        </div>
+      )}
       {/* Back button */}
       <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)', textDecoration: 'none', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
         <ArrowLeft size={16} /> Back to Catalog

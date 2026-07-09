@@ -11,6 +11,7 @@ export default function ProductDetails() {
 
   const [product, setProduct] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
+  const [success, setSuccess] = useState(false);
   const [editData, setEditData] = useState({
     name: '',
     origin: '',
@@ -104,7 +105,8 @@ export default function ProductDetails() {
       });
       setProduct(updated);
       setIsEditing(false);
-      alert('Product updated successfully!');
+      setSuccess(true);
+      setTimeout(() => setSuccess(false), 3000);
     } catch (err) {
       alert('Failed to update product: ' + err.message);
     }
@@ -146,6 +148,22 @@ export default function ProductDetails() {
       <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)', textDecoration: 'none', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
         <ArrowLeft size={16} /> Back to Catalog
       </Link>
+
+      {success && (
+        <div style={{
+          padding: '1rem 1.5rem',
+          backgroundColor: 'rgba(16, 185, 129, 0.12)',
+          color: '#34d399',
+          border: '1px solid rgba(16, 185, 129, 0.3)',
+          borderRadius: 'var(--radius-sm)',
+          marginBottom: '1.5rem',
+          fontWeight: 600,
+          textAlign: 'center',
+          animation: 'fadeIn 0.25s ease-out'
+        }}>
+          ✨ Product details updated successfully!
+        </div>
+      )}
 
       <div className="card-glass" style={{ borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
         {/* Detail Header Banner */}
